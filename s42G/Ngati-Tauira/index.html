@@ -287,4 +287,32 @@ table.ev{width:100%;border-collapse:collapse;font-size:8.6pt;margin-top:1mm} tab
   fitPages(); queue(true);
 })();
 </script>
+<script>
+(function () {
+  const allowedOrigins = [
+    "https://www.twh.co.nz",
+    "https://twh.co.nz"
+  ];
+
+  window.addEventListener("message", function (event) {
+    if (
+      !allowedOrigins.includes(event.origin) ||
+      event.source !== window.parent ||
+      !event.data
+    ) return;
+
+    if (event.data.type === "twh-print-hello") {
+      event.source.postMessage(
+        { type: "twh-print-ready" },
+        event.origin
+      );
+    }
+
+    if (event.data.type === "twh-print") {
+      window.focus();
+      window.print();
+    }
+  });
+})();
+</script>
 </body></html>
